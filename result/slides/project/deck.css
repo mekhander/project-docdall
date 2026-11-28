@@ -1,0 +1,75 @@
+/* 색과 글꼴은 「Docdall 편집실」 프로토타입 v3와 같다 */
+section {
+  --paper: #F6F7F4;
+  --paper2: #E3EEEA;
+  --card: #FFFFFF;
+  --ink: #1E2320;
+  --soft: #5E6862;
+  --muted: #5E6862;
+  --accent: #2E5E57;
+  --accent-lt: #8CC5B9;
+  --blue: #B3541E;
+  --line: #D9DED8;
+  counter-increment: page;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans KR', Arial, sans-serif;
+  padding: 112px 128px 160px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+section.alt { background: var(--paper2); }
+section.dark { background: #141816; color: #E9EEEA; }
+
+.eyebrow { font-size: 24px; font-weight: 600; color: var(--accent); letter-spacing: 2px; }
+.dark .eyebrow { color: var(--accent-lt); }
+.title { font-family: 'Noto Serif KR', Georgia, serif; font-size: 56px; font-weight: 600; line-height: 1.3; margin-top: 16px; color: var(--ink); }
+.dark .title { color: #E9EEEA; }
+.lead { font-size: 32px; line-height: 1.6; color: var(--soft); margin-top: 24px; }
+.dark .lead { color: #A9B3AD; }
+.statement { font-family: 'Noto Serif KR', Georgia, serif; font-size: 60px; font-weight: 600; line-height: 1.45; color: var(--ink); margin-top: 56px; width: 1500px; }
+.dark .statement { color: #E9EEEA; }
+.hl { color: var(--accent); }
+.dark .hl { color: var(--accent-lt); }
+
+.tag { font-size: 24px; font-weight: 600; color: var(--accent); }
+.tag-blue { font-size: 24px; font-weight: 600; color: var(--blue); }
+.small { font-size: 24px; line-height: 1.55; color: var(--soft); }
+
+.cards { display: flex; gap: 32px; margin-top: 48px; }
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+.card .tag { font-size: 24px; font-weight: 600; color: var(--accent); }
+.card .tag-blue { font-size: 24px; font-weight: 600; color: var(--blue); }
+.card h3 { font-family: 'Noto Serif KR', Georgia, serif; font-size: 36px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.card .txt { font-size: 28px; line-height: 1.55; color: var(--soft); }
+.card .small { font-size: 24px; line-height: 1.55; color: var(--soft); }
+.dark .card { background: #1C211F; border-color: #2C3330; }
+.dark .card h3 { color: #E9EEEA; }
+.dark .card .txt { color: #A9B3AD; }
+.dark .card .tag { color: var(--accent-lt); }
+
+.blank { border: 3px dashed #A9B3AD; border-radius: 16px; padding: 28px 36px; display: flex; flex-direction: column; gap: 8px; }
+.blank .bl { font-size: 28px; font-weight: 600; color: var(--muted); }
+.blank .bs { font-size: 24px; line-height: 1.5; color: var(--muted); }
+.dark .blank { border-color: #4A5450; }
+.dark .blank .bl { color: #C3CCC6; }
+.dark .blank .bs { color: #A9B3AD; }
+
+.note { font-size: 28px; line-height: 1.55; color: var(--soft); margin-top: 40px; }
+.note b { color: var(--ink); }
+
+.tbl { width: 1664px; margin-top: 44px; font-size: 28px; color: var(--soft); }
+.tbl .head { background: var(--paper2); }
+.alt .tbl .head { background: var(--paper); }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot p { font-size: 24px; color: var(--muted); }
+.dark .foot p { color: #8C958F; }
+.pg { font-size: 24px; color: var(--muted); }
+.pg::after { content: counter(page); }
+.dark .pg { color: #8C958F; }
+
+.pill { font-size: 24px; font-weight: 600; padding: 6px 18px; border-radius: 999px; background: var(--accent); color: #F6F7F4; align-self: flex-start; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0px); } }

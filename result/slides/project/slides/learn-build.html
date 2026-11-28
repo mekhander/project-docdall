@@ -1,0 +1,12 @@
+<section id="learn-build">
+<p class="eyebrow">6 · 시사점 도출</p>
+<h2 class="title">만들면서 알게 된 것</h2>
+<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; margin-top:40px;">
+<div class="card" style="--i:0;"><p class="tag-blue">모델의 기본 설정이 결과를 막았다</p><p class="small">목차를 만들 때 AI가 보이지 않는 생각에 출력 한도를 다 써서 응답이 비었다. 생각 기능을 끄고 한도를 올리자 목차가 성공했다.</p></div>
+<div class="card" style="--i:1;"><p class="tag-blue">일에 맞는 모델을 나눴다</p><p class="small">판정과 질문은 빠른 모델, 독자·구성·문체·목차·가제는 글솜씨가 좋은 모델로 나눴다. 어느 쪽 결과가 더 낫다고 느껴지는지는 아직 비교하지 못했다.</p></div>
+<div class="card" style="--i:2;"><p class="tag-blue">직접 해 보니 구멍이 보였다</p><p class="small">확정 뒤에는 채울 칸이 없었고, 쓰기로 이어지는 장치도 없었다. 다시 열기와 쓰기 시작 칸을 넣었다.</p></div>
+<div class="card" style="--i:3;"><p class="tag-blue">진짜 서버로 시험해야 한다</p><p class="small">가짜 서버로 시험할 때는 통과했지만, 실제 Supabase에서는 권한 설정이 빠져 저장이 거절됐다. 로그로 원인을 찾아 고쳤다.</p></div>
+</div>
+<div class="foot"><p>출처: 웹 버전 개발 기록(11/24). 시험은 개발자가 지어낸 가상 답변으로 했고 실제 참여자 결과가 아니다</p><div class="pg"></div></div>
+<aside>이 장은 서비스 가설의 검증 결과가 아니라 만드는 과정에서 알게 된 것입니다. 앞의 시사점 장표에 있는 네 가지 질문(내 이야기로 느껴지는가 등)의 결과는 아직 없고, 5명 테스트 뒤에 채워야 합니다. 여기 적은 시험은 개발 중에 제가 가상의 작가 답변(퇴사 면담 소재)으로 끝까지 돌려 본 것이며 실제 참여자의 결과가 아닙니다. 목차 실패의 원인은 서버 로그와 응답 내용으로 확인했고, 저장 거절의 원인은 Vercel 로그의 Supabase 오류 코드(권한 부족)로 확인했습니다.</aside>
+</section>

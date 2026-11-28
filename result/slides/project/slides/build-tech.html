@@ -1,0 +1,15 @@
+<section id="build-tech" class="alt">
+<p class="eyebrow">4 · 서비스 구현 과정</p>
+<h2 class="title">웹 서비스 구조: 화면, 서버 함수, 기록</h2>
+<div style="display:flex; align-items:center; gap:24px; margin-top:40px;">
+<div class="card" style="--i:0;"><p class="tag-blue">① 편집실 화면 · Vercel</p><p class="small">v3 화면에 동의 화면과 쓰기 시작 칸을 더했다. claude.ai 없이 브라우저에서 열린다</p></div>
+<x-shape kind="arrow-right" style="width:72px; height:36px; background:#2E5E57;"></x-shape>
+<div class="card" style="--i:1;"><p class="tag-blue">② 서버 함수 · Vercel</p><p class="small">초대 코드와 횟수 제한을 확인하고 Claude에 전달한다. API 키는 여기에만 둔다</p></div>
+<x-shape kind="arrow-right" style="width:72px; height:36px; background:#2E5E57;"></x-shape>
+<div class="card" style="--i:2;"><p class="tag-blue">③ Claude API · Anthropic</p><p class="small">판정·질문은 빠른 모델(Haiku 5.5), 독자·구성·문체·목차·가제는 Sonnet 5.5</p></div>
+</div>
+<div class="card" style="--i:3; flex:none; margin-top:24px; border-style:dashed; border-color:#2E5E57;"><p class="tag">④ Supabase: 동의한 참여자의 기록 저장</p><p class="small">대화와 기획서 전문, 확정·쓰기 시작 시각을 저장하고, 이 기록으로 성공 지표 4개를 계산한다. 처음 동의한 날부터 30일 뒤 자동 삭제한다.</p></div>
+<p class="small" style="margin-top:24px;">상태: Vercel에 배포 완료(docdall-web.vercel.app) · 기록 저장 확인(서버 로그 200, Supabase 표에 행 생성) · 5명 테스트는 이제부터</p>
+<div class="foot"><p>출처: 편집실 웹 버전 코드와 서버 로그(11/24), PRD v0.3 6절·7절</p><div class="pg"></div></div>
+<aside>프로토타입은 Claude 아티팩트라서 claude.ai 안에서만 AI가 작동했습니다. 웹 버전은 화면을 그대로 두고 AI를 부르는 부분을 서버 함수로 바꿨고, 화면과 서버 함수는 모두 Vercel에 올려 누구나 주소로 열 수 있게 했습니다(Vercel은 웹사이트를 올려 주소를 만들어 주는 호스팅 서비스). 키를 화면 코드에 넣으면 누구나 가져다 쓸 수 있어서 키는 서버 함수에만 두고, 테스트 기간에는 초대 코드와 접속자별 횟수 제한으로 비용과 남용을 막습니다. 횟수 제한은 서버 메모리에 기록하는 간이 방식이라 정식 공개 전에 바꿔야 합니다. 기록은 동의한 참여자만 저장하고, 서버의 비밀 키는 서버 함수에서만 씁니다. 이전 덱의 Next.js 안은 정식 서비스로 옮길 때 다시 검토합니다(승인 전). 저장 위치(리전)는 Supabase 대시보드에서 확인해 발표 전에 적어 두세요. 서버 로그에서 기록 저장 요청이 200으로 돌아오는 것과 Supabase 표에 행이 생기는 것까지 확인했습니다. 표 안의 내용(대화·기획서가 제대로 들어 있는지)과 지표 계산 뷰는 아직 점검하지 않았습니다.</aside>
+</section>

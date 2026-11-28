@@ -1,0 +1,57 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-23T17:10:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "닥달 졸업 발표 v4 (웹 버전)",
+  "order": [
+    "cover",
+    "bg-problem",
+    "bg-evidence",
+    "bg-scope",
+    "goal-hyp",
+    "goal-aim",
+    "goal-metric",
+    "target-who",
+    "target-evidence",
+    "build-timeline",
+    "build-flow",
+    "build-rubric",
+    "build-split",
+    "build-persona",
+    "build-structure",
+    "build-outline",
+    "build-plan",
+    "build-after",
+    "build-trace",
+    "build-tech",
+    "build-log",
+    "build-consent",
+    "demo",
+    "test-plan",
+    "test-blind",
+    "insight",
+    "learn-build",
+    "closing"
+  ],
+  "sections": {
+    "s0": { "description": "표지", "start": "cover" },
+    "s1": { "description": "1. 서비스 기획 배경: 문제, 근거, 범위", "start": "bg-problem" },
+    "s2": { "description": "2. 프로젝트의 목적: 가설, 목표, 성공 기준", "start": "goal-hyp" },
+    "s3": { "description": "3. 타겟 고객", "start": "target-who" },
+    "s4": { "description": "4. 서비스 구현 과정: 흐름, 인터뷰, 독자, 구성·문체, 목차·가제, 기획서, 확정 뒤 이어가기, 내 말 추적, 웹 서비스 구조와 기록, 참여자 보호", "start": "build-timeline" },
+    "s5": { "description": "5. 서비스 시연과 테스트 계획: 시연, 정원·채원 테스트, 블라인드 비교", "start": "demo" },
+    "s6": { "description": "6. 시사점 도출과 마무리: 시험 결과 틀, 만들면서 알게 된 것", "start": "insight" }
+  },
+  "faces": {
+    "noto-serif-kr": {
+      "family": "Noto Serif KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+    },
+    "ibm-plex-sans-kr": {
+      "family": "IBM Plex Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,14 @@
+<section id="build-log">
+<p class="eyebrow">4 · 서비스 구현 과정</p>
+<h2 class="title">Supabase 기록으로 성공 지표 4개를 본다</h2>
+<table class="tbl" style="margin-top:36px; font-size:30px;">
+<tr class="head"><th style="width:24%;">지표</th><th style="width:28%;">기록하는 것</th><th style="width:28%;">계산</th><th style="width:20%;">목표 (임시)</th></tr>
+<tr><td>핵심: 확정 후 7일 내 첫 집필 시작률</td><td>확정 시각, ‘첫 글을 썼어요’를 누른 시각</td><td>7일 안에 누른 책 ÷ 확정한 지 7일 지난 책</td><td>5명 중 3명 이상</td></tr>
+<tr><td>보조: 기획서 완성률</td><td>책별 마지막 단계, 확정 여부</td><td>확정한 책 ÷ 시작한 책</td><td>기준선 후 확정</td></tr>
+<tr><td>보조: 자기 말 수정률</td><td>고쳐 쓴 칸, 고른 AI 제안</td><td>고친 칸 ÷ (고른 제안 + AI 요약 칸), 근사치</td><td>기준선 후 확정</td></tr>
+<tr><td>반대: 중도 이탈 지점</td><td>확정 못 한 책의 마지막 단계</td><td>단계별 책 수</td><td>한 곳에 몰리면 질문 수정</td></tr>
+</table>
+<p class="small" style="margin-top:28px;">한계: 첫 글 시작은 참여자의 자기 보고이고 알림은 없다. 자기 말 수정률은 칸 수로 센 근사치라 정확한 정의가 더 필요하다.</p>
+<div class="foot"><p>출처: 리서치 브리프 v0.4 7절·8절(지표와 목표), Supabase 지표 뷰(웹 버전 설계)</p><div class="pg"></div></div>
+<aside>지표와 임시 목표는 리서치 브리프 7절·8절의 것을 그대로 가져왔고, 이 장표에서 새로 정한 것은 ‘기록하는 것’과 ‘계산’ 칸입니다. 책 한 권의 현재 상태(대화, 기획서, 확정·쓰기 시작 시각, 고친 칸 목록)를 Supabase에 덮어쓰며 저장하고, SQL 뷰로 지표를 계산합니다. 이전 덱의 ‘[방법 미정]’이던 첫 집필 시작은 확정 화면의 ‘첫 글을 썼어요’ 버튼으로 정했습니다. 다만 이것은 참여자의 자기 보고라 실제 집필을 보장하지 않습니다. 지표 계산 뷰는 아직 실제 참여자 기록으로 돌려 보지 않았습니다.</aside>
+</section>

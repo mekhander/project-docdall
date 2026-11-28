@@ -1,0 +1,22 @@
+<section id="build-split">
+<p class="eyebrow">4 · 서비스 구현 과정</p>
+<h2 class="title">판단은 AI, 다음 질문은 규칙이 정한다</h2>
+<div style="display:flex; gap:48px; margin-top:44px;">
+<div style="width:760px; display:flex; flex-direction:column; gap:20px;">
+<div class="card" style="--i:0; flex:none; padding:24px 32px; gap:6px;"><p class="tag">AI</p><p class="txt">작가의 답을 루브릭으로 읽고 판정한다</p></div>
+<div class="card" style="--i:1; flex:none; padding:24px 32px; gap:6px; border-color:#B3541E;"><p class="tag-blue">규칙 (코드)</p><p class="txt">어떤 차원을 어떤 방식으로 물을지 정한다</p></div>
+<div class="card" style="--i:2; flex:none; padding:24px 32px; gap:6px;"><p class="tag">AI</p><p class="txt">작가의 말을 인용해 편집자 말투로 쓴다</p></div>
+<p class="small" style="margin-top:8px;">2번 시도해도 안 풀리면 묻는다: <b>계속 다듬기 / 선택지 보기 / 나중에 돌아오기</b>. 미룬 차원은 ‘편집자의 숙제’로 남는다.</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px;">
+<p style="font-size:24px; font-weight:700; color:#5E6862;">설명용 가상 대화</p>
+<div style="background:#E3EEEA; border-radius:16px 16px 16px 4px; padding:20px 28px;"><p class="small" style="color:#1E2320;"><b>편집자</b>　퇴사를 고민하는 사람들 중에서, 이 책이 가장 필요한 한 명은 지금 어떤 상황에 있나요?</p></div>
+<div style="background:#FFFFFF; border:2px solid #D9DED8; border-radius:16px 16px 4px 16px; padding:20px 28px; margin-left:80px;"><p class="small" style="color:#1E2320;"><b>작가</b>　모르겠어요. 그냥 퇴사 고민하는 직장인들이요.</p></div>
+<p class="pill" style="background:#B3541E;">판정: 다듬는 중, 막힘 → 규칙: 선택지 보여 주기</p>
+<div style="background:#E3EEEA; border-radius:16px 16px 16px 4px; padding:20px 28px;"><p class="small" style="color:#1E2320;"><b>편집자</b>　같이 골라 볼까요. (1) 입사 3~5년 차, 퇴근 후 창업 아이디어를 매일 검색하는 사람 (2) … (3) …</p></div>
+<div style="background:#FFFFFF; border:2px solid #D9DED8; border-radius:16px 16px 4px 16px; padding:20px 28px; margin-left:80px;"><p class="small" style="color:#1E2320;"><b>작가</b>　(1)번이요. 작년의 저 같은 사람.</p></div>
+</div>
+</div>
+<div class="foot"><p>출처: 채원님 루브릭 문서 4~6절</p><div class="pg"></div></div>
+<aside>역할을 나눈 이유는 AI가 질문을 건너뛰거나 작가 대신 답을 만들어 버리는 일을 막기 위해서입니다. 선택지는 제안일 뿐이고, 작가가 고른 것만 기획서에 들어갑니다. 오른쪽 대화는 루브릭 문서의 설명용 가상 대화이며 실제 출력이 아닙니다.</aside>
+</section>

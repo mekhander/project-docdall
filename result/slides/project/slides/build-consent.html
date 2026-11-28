@@ -1,0 +1,13 @@
+<section id="build-consent" class="alt">
+<p class="eyebrow">4 · 서비스 구현 과정</p>
+<h2 class="title">참여자의 이야기를 지키는 장치</h2>
+<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; margin-top:40px;">
+<div class="card" style="--i:0;"><p class="tag-blue">동의 먼저</p><p class="small">동의하기 전에는 서버로 아무것도 보내지 않는다. 저장 항목, 쓰는 곳, 볼 수 있는 사람, AI·저장 서비스, 보관과 삭제를 화면에서 안내한다.</p></div>
+<div class="card" style="--i:1;"><p class="tag-blue">언제든 삭제</p><p class="small">‘내 책’ 메뉴의 삭제 버튼을 누르면 서버에 저장된 내 기록이 모두 지워지고 동의도 거두어진다.</p></div>
+<div class="card" style="--i:2;"><p class="tag-blue">30일 보관</p><p class="small">처음 동의한 날부터 30일이 지나면 서버에서 자동으로 삭제한다. 분석에 쓸 자료는 그 전에 내려받아 둔다.</p></div>
+<div class="card" style="--i:3;"><p class="tag-blue">접근 제한</p><p class="small">초대 코드가 있어야 쓸 수 있다. 서버의 비밀 키는 서버 함수에만 있고 화면 코드에는 없다.</p></div>
+</div>
+<div class="blank" style="margin-top:28px;"><p class="bl">[빈칸] 학교 연구 윤리·개인정보 지침 확인 결과</p><p class="bs">저장 위치(리전)와 보관 기간이 지침에 맞는지 확인한 뒤 적어 주세요</p></div>
+<div class="foot"><p>출처: 편집실 웹 버전 코드와 Supabase 설정(11/24)</p><div class="pg"></div></div>
+<aside>이 시험에서는 참여자가 쓴 이야기와 책 아이디어가 서버에 저장되기 때문에, 동의와 삭제 경로를 서비스에 직접 넣었습니다. 동의 문구에는 저장하는 것, 쓰는 곳, 볼 수 있는 사람, AI 서비스(Anthropic)로 내용이 전송된다는 점, 클라우드 서비스(Supabase, Vercel)에 저장된다는 점, 보관 기간과 문의 연락처를 적었습니다. 30일 자동 삭제는 Supabase에 매일 한 번 도는 삭제 작업으로 등록했고, 등록된 것은 확인했지만 실제로 삭제가 일어나는 것은 30일이 지나야 확인할 수 있습니다. 삭제 버튼도 실제 Supabase에서는 아직 눌러 보지 않았습니다. 학교의 연구 윤리나 개인정보 지침에 맞는지는 확인하지 못해서 빈칸으로 두었습니다.</aside>
+</section>

@@ -1519,7 +1519,7 @@ function renderNav(){
   box.append(rb, fb, rs);
   if(resetAsk){ const cb = el("button", "btn soft", "취소"); cb.type = "button"; cb.onclick = () => { resetAsk = false; renderNav(); }; box.append(cb); }
   s3.append(box); nb.append(s3);
-  nb.append(el("p", "fine", "기록은 이 브라우저에만 저장돼요. Docdall의 편집자는 AI가 맡고 있어요."));
+  nb.append(el("p", "fine", "내 책은 이 브라우저에 저장돼요. Docdall의 편집자는 AI가 맡고 있어요."));
 }
 
 function renderMain(){

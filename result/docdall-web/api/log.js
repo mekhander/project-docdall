@@ -9,8 +9,8 @@ const { send, readBody, checkAccess, clientKey, makeLimiter } = require("../lib/
 const BASE = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
 const KEY = process.env.SUPABASE_SERVICE_KEY || "";
 const overLimit = makeLimiter(Number(process.env.DOCDALL_LOG_RATE_PER_HOUR || 1500));
-const MAX_BODY = 450000;      // 요청 전체
-const MAX_STATE = 400000;     // 책 상태 JSON 글자 수
+const MAX_BODY = 1300000;     // 요청 전체(바이트). 한글은 한 글자가 3바이트라 상태 글자 수 한도보다 넉넉히 둔다
+const MAX_STATE = 400000;     // 책 상태 JSON 글자 수(저장한 원고 포함)
 const MAX_EVENT_DATA = 4000;  // 사건 기록 부가 정보 글자 수
 
 const SID_RE = /^[A-Za-z0-9_-]{16,64}$/;
@@ -43,8 +43,8 @@ module.exports = async function handler(req, res) {
     if (b.kind === "consent") {
       const v = String(b.version || "").slice(0, 40);
       if (!v) return send(res, 400, { code: "bad_request" });
-      // 이미 있으면 그대로 둔다(처음 동의한 시각을 유지).
-      const r = await sb("POST", "sessions?on_conflict=session_id", { session_id: b.sid, consent_version: v }, "resolution=ignore-duplicates,return=minimal");
+      // 이미 있으면 동의 문구 버전만 갱신한다. consent_at은 보내지 않으므로 처음 동의한 시각(보관 기간의 기준)은 유지된다.
+      const r = await sb("POST", "sessions?on_conflict=session_id", { session_id: b.sid, consent_version: v }, "resolution=merge-duplicates,return=minimal");
       return r.ok ? send(res, 200, { ok: true }) : send(res, 502, { code: "store_error" });
     }
 

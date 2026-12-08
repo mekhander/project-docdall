@@ -1569,11 +1569,15 @@ function telegramMessage(){
   const lines=["📚 Docdall 집필 알림",`책: ${S.title || bookTitle(S)}`];
   if(cur){ lines.push(`오늘의 집필: ${cur.chapterTitle ? cur.chapterTitle + " > " : ""}${cur.title}`); if(cur.ref.dueDate) lines.push(`마감: ${cur.ref.dueDate}${cur.ref.late ? ` · 늦음 +${cur.ref.delayDays||0}일` : ""}`); }
   const p=S.persona&&S.persona.chosen; if(p) lines.push(`응원: ${p.name||"독자"}님이 기다리고 있어요.`);
-  lines.push("Docdall 편집실에서 보낸 테스트 알림입니다."); return lines.join("\n");
+  lines.push("편집자가 오늘의 집필 일정을 보내드려요."); return lines.join("\n");
+}
+function telegramFanMessage(){
+  const p=S.persona&&S.persona.chosen, name=p&&p.name||"독자";
+  return ["💬 Docdall 독자 응원","책: "+(S.title || bookTitle(S)),name+"님이 기다리고 있어요.",p&&p.wants||"다음 이야기가 궁금해요."].join("\n");
 }
 function telegramCard(){
   const box=el("div","telegram-box"); box.append(el("b","jua","텔레그램 알림"),el("p","","서버에 텔레그램 봇을 연결하면 오늘의 집필 일정과 응원 메시지를 받을 수 있어요. 봇 토큰은 화면이나 저장소에 저장하지 않습니다."));
-  const status=el("p","telegram-status"); status.id="telegramStatus"; const btn=el("button","btn soft","테스트 알림 보내기"); btn.type="button"; btn.onclick=async()=>{btn.disabled=true;status.textContent="보내는 중이에요…";try{let code="";try{code=localStorage.getItem(INVITE_KEY)||"";}catch(e){} const r=await fetch("/api/telegram",{method:"POST",headers:{"content-type":"application/json","x-invite-code":code},body:JSON.stringify({message:telegramMessage()})}); const o=await r.json().catch(()=>({})); if(r.ok&&o.ok)status.textContent="테스트 알림을 보냈어요. 텔레그램에서 확인해 주세요."; else if(o.code==="telegram_not_configured")status.textContent="서버에 텔레그램 봇 설정이 아직 없어요."; else status.textContent="알림을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.";}catch(e){status.textContent="서버에 연결하지 못했어요.";}btn.disabled=false;}; box.append(btn,status); return box;
+  const status=el("p","telegram-status"); status.id="telegramStatus"; const btn=el("button","btn soft","편집자 테스트 알림"); btn.type="button"; btn.onclick=async()=>{btn.disabled=true;status.textContent="보내는 중이에요…";try{let code="";try{code=localStorage.getItem(INVITE_KEY)||"";}catch(e){} const r=await fetch("/api/telegram",{method:"POST",headers:{"content-type":"application/json","x-invite-code":code},body:JSON.stringify({role:"editor",message:telegramMessage()})}); const o=await r.json().catch(()=>({})); if(r.ok&&o.ok)status.textContent="편집자 테스트 알림을 보냈어요. 텔레그램에서 확인해 주세요."; else if(o.code==="telegram_not_configured")status.textContent="편집자 봇 설정이 아직 없어요."; else status.textContent="알림을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.";}catch(e){status.textContent="서버에 연결하지 못했어요.";}btn.disabled=false;}; const fan=el("button","btn soft","팬 테스트 알림"); fan.type="button"; fan.onclick=async()=>{fan.disabled=true;status.textContent="보내는 중이에요…";try{let code="";try{code=localStorage.getItem(INVITE_KEY)||"";}catch(e){} const r=await fetch("/api/telegram",{method:"POST",headers:{"content-type":"application/json","x-invite-code":code},body:JSON.stringify({role:"fan",message:telegramFanMessage()})}); const o=await r.json().catch(()=>({})); if(r.ok&&o.ok)status.textContent="팬 테스트 알림을 보냈어요. 텔레그램에서 확인해 주세요."; else if(o.code==="telegram_not_configured")status.textContent="팬 봇 설정이 아직 없어요."; else status.textContent="알림을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.";}catch(e){status.textContent="알림을 보내지 못했어요.";}fan.disabled=false;}; box.append(btn,fan,status); return box;
 }
 function scheduleCard(){
   const box = el("div", "wbox"); if(S.toc.status !== "chosen" || !S.toc.chapters.length) return box;

@@ -22,7 +22,9 @@
 - `ANTHROPIC_API_KEY`: 기획서 대화·목차·피드백용 AI 연결
 - `DOCDALL_INVITE`: 배포 앱 초대코드 검사
 - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`: 동의한 참여자의 기록 저장
-- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`: 텔레그램 알림
+- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`: 기존 단일 봇 알림
+- `TELEGRAM_EDITOR_BOT_TOKEN`, `TELEGRAM_EDITOR_CHAT_ID`: 편집자 봇 알림
+- `TELEGRAM_FAN_BOT_TOKEN`, `TELEGRAM_FAN_CHAT_ID`: 팬 봇 응원 알림
 - `DOCDALL_CRON_SECRET`: 예약 알림 호출 보호
 - `DOCDALL_SCHEDULE_SESSION_ID` 또는 `DOCDALL_SCHEDULE_BOOK_ID`: 예약 알림 대상
 - `OPENAI_API_KEY`: AI 표지 이미지 생성
@@ -37,7 +39,7 @@
 5. 일정 조정에서 전체 일정 이동과 원래 일정 유지가 모두 작동하는지 확인합니다.
 6. 모든 집필 단위를 완료 처리한 뒤 출판 제작 화면이 나타나는지 확인합니다.
 7. 일반 PDF, Amazon용 PDF, EPUB 선택과 내보내기를 확인합니다.
-8. 텔레그램 테스트 알림과 예약 알림을 확인합니다.
+8. 편집자·팬 텔레그램 테스트 알림과 예약 알림을 확인합니다.
 
 코드 수정 후에는 이 폴더에서 `npm run check`를 실행하면 화면과 서버 파일의 기본 문법·필수 기능 표시를 한 번에 확인할 수 있습니다.
 

@@ -1,9 +1,13 @@
-function telegramConfig() {
-  return { token: process.env.TELEGRAM_BOT_TOKEN || "", chatId: process.env.TELEGRAM_CHAT_ID || "" };
+function telegramConfig(role = "editor") {
+  const prefix = role === "fan" ? "FAN" : "EDITOR";
+  return {
+    token: process.env["TELEGRAM_" + prefix + "_BOT_TOKEN"] || process.env.TELEGRAM_BOT_TOKEN || "",
+    chatId: process.env["TELEGRAM_" + prefix + "_CHAT_ID"] || process.env.TELEGRAM_CHAT_ID || "",
+  };
 }
 
-async function sendTelegram(message) {
-  const { token, chatId } = telegramConfig();
+async function sendTelegram(message, role = "editor") {
+  const { token, chatId } = telegramConfig(role);
   if (!token || !chatId) return { ok: false, code: "telegram_not_configured" };
   const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",

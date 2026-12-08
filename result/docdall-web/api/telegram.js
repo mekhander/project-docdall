@@ -14,10 +14,11 @@ module.exports = async function handler(req, res) {
   let body;
   try { body = await readBody(req, 12000); } catch (e) { return send(res, 400, { code: "bad_request" }); }
   const message = typeof body.message === "string" ? body.message.trim() : "";
+  const role = body.role === "fan" ? "fan" : "editor";
   if (!message || message.length > 4000) return send(res, 400, { code: "bad_message" });
 
   try {
-    const r = await sendTelegram(message);
+    const r = await sendTelegram(message, role);
     if (!r.ok) return send(res, r.code === "telegram_not_configured" ? 503 : 502, { code: r.code });
     return send(res, 200, r);
   } catch (e) {

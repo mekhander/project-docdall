@@ -37,8 +37,17 @@ function messageFor(state) {
   if(cur.ref.dueDate)lines.push(`마감: ${cur.ref.dueDate}${cur.ref.late?` · 늦음 +${cur.ref.delayDays||0}일`:cur.ref.dueDate===today?" · 오늘": ""}`);
   lines.push(cur.ref.status==="done"?"이 부분을 완료했어요.":"오늘은 이 부분을 조금만 이어 써 보세요."); return lines.join("\n");
 }
+function fanMessageFor(state) {
+  let s=state||{};
+  if(typeof s === "string") { try { s=JSON.parse(s); } catch(e) { s={}; } }
+  const p=s.persona&&s.persona.chosen;
+  const title=s.title||"내 책";
+  const name=p&&p.name||"독자";
+  const wants=p&&p.wants||"다음 이야기가 궁금해요.";
+  return ["💬 Docdall 독자 응원","책: " + title,name + "님이 기다리고 있어요.",wants].join("\n");
+}
 module.exports = async function handler(req,res){
   if(req.method!=="GET")return send(res,405,{code:"method_not_allowed"});
   if(!allowed(req))return send(res,401,{code:"cron_unauthorized"});
-  try{const data=await latestStates();if(data.error)return send(res,503,{code:data.error});const state=data.states&&data.states[0]&&data.states[0].state;const message=messageFor(state);if(!message)return send(res,200,{ok:true,sent:false,reason:"no_schedule"});const result=await sendTelegram(message);if(!result.ok)return send(res,result.code==="telegram_not_configured"?503:502,{code:result.code});return send(res,200,{ok:true,sent:true,messageId:result.messageId});}catch(e){console.error("telegram schedule error",e&&e.message);return send(res,502,{code:"telegram_schedule_failed"});}
+  try{const data=await latestStates();if(data.error)return send(res,503,{code:data.error});const state=data.states&&data.states[0]&&data.states[0].state;const message=messageFor(state);if(!message)return send(res,200,{ok:true,sent:false,reason:"no_schedule"});const editor=await sendTelegram(message,"editor");if(!editor.ok)return send(res,editor.code==="telegram_not_configured"?503:502,{code:editor.code,role:"editor"});const fan=await sendTelegram(fanMessageFor(state),"fan");if(!fan.ok && fan.code!=="telegram_not_configured")return send(res,502,{code:fan.code,role:"fan"});return send(res,200,{ok:true,sent:true,editorMessageId:editor.messageId,fanSent:fan.ok,fanMessageId:fan.messageId||null});}catch(e){console.error("telegram schedule error",e&&e.message);return send(res,502,{code:"telegram_schedule_failed"});}
 };

@@ -42,7 +42,7 @@
 7. 일반 PDF, Amazon용 PDF, EPUB 선택과 내보내기를 확인합니다.
 8. 편집자·팬 텔레그램 테스트 알림과 예약 알림을 확인합니다.
 
-텔레그램 답장 기능은 편집자·팬 봇의 웹훅 주소를 각각 `/api/telegram-webhook?role=editor`, `/api/telegram-webhook?role=fan`으로 등록한 뒤 사용합니다. 답장은 현재 책 정보를 Claude에 전달해 역할에 맞게 답하고, 일정 변경은 아직 자동 적용하지 않습니다.
+텔레그램 답장 기능은 편집자·팬 봇의 웹훅 주소를 각각 `/api/telegram-webhook?role=editor`, `/api/telegram-webhook?role=fan`으로 등록한 뒤 사용합니다. 일반 답장은 현재 책 정보를 Claude에 전달해 역할에 맞게 답합니다. 편집자에게 “N일 미뤄줘”라고 말하면 “확인”을 받은 뒤 미완료 일정 전체를 이동합니다.
 
 코드 수정 후에는 이 폴더에서 `npm run check`를 실행하면 화면과 서버 파일의 기본 문법·필수 기능 표시를 한 번에 확인할 수 있습니다.
 

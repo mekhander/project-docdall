@@ -54,6 +54,19 @@
 
 초대코드가 있는 상태에서 `/api/health`를 열면 키 값 자체는 노출하지 않고 AI·Supabase·텔레그램·표지 이미지 연결 여부만 확인할 수 있습니다.
 
+## Vercel에 배포할 때
+
+Vercel 프로젝트의 Root Directory를 반드시 `result/docdall-web`로 지정합니다. 저장소 최상위가 아니라 이 폴더를 배포해야 `public/index.html`과 `api`가 함께 올라갑니다. 별도 Build Command는 필요하지 않습니다.
+
+환경변수에는 최소한 `ANTHROPIC_API_KEY`, `DOCDALL_INVITE`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`를 넣습니다. 텔레그램을 쓸 때는 편집자·팬 봇 토큰과 대화방 ID, 웹훅 보안값도 추가합니다.
+
+배포 후 웹훅 주소는 다음과 같습니다.
+
+- 편집자: `https://배포주소/api/telegram-webhook?role=editor`
+- 팬: `https://배포주소/api/telegram-webhook?role=fan`
+
+텔레그램 봇에 웹훅을 등록한 뒤 `/api/health`에서 연결 설정 여부를 확인하고, 테스트 알림과 답장을 순서대로 시험합니다.
+
 ## 주의사항
 
 - `prototypes` 폴더는 최종 앱 작업 대상이 아닙니다.

@@ -41,7 +41,19 @@ function shiftSchedule(state, days) {
   if(state.toc&&state.toc.scheduleStartDate)state.toc.scheduleStartDate=addDays(state.toc.scheduleStartDate,days);
   return state;
 }
-function requestedDelay(text) { const m=String(text).match(/(\d+)\s*일\s*(?:정도\s*)?(?:미뤄|늦춰|연기)/); return m?Math.max(1,Math.min(30,Number(m[1]))):0; }
+function requestedDelay(text) { const m=String(text).match(/(\d+)\s*일\s*(?:정도\s*)?(?:미뤄|늦춰|연기|밀어)/); return m?Math.max(1,Math.min(30,Number(m[1]))):0; }
+function scheduleText(state) {
+  const chapters=state&&state.toc&&Array.isArray(state.toc.chapters)?state.toc.chapters:[];
+  const lines=["📅 현재 집필 일정", "책: "+(state&&state.title||"내 책")];
+  chapters.forEach((chapter,index)=>{
+    const sections=Array.isArray(chapter.sections)&&chapter.sections.some(s=>s&&typeof s==="object")?chapter.sections:[chapter];
+    sections.forEach((unit,unitIndex)=>{
+      const title=sections.length>1?chapter.title+" > "+(unit.title||"소제목"):unit.title||chapter.title;
+      lines.push((index+1)+"."+unitIndex+" "+title+" · "+(unit.status==="done"?"완료":unit.dueDate||"날짜 미정"));
+    });
+  });
+  return lines.slice(0,16).join("\n");
+}
 function context(state) {
   if(!state)return "현재 저장된 책 정보가 없습니다.";
   const chapters=state.toc&&Array.isArray(state.toc.chapters)?state.toc.chapters.map(c=>({title:c.title,sections:(c.sections||[]).map(s=>({title:typeof s==="string"?s:s.title,status:s.status,dueDate:s.dueDate}))})): [];
@@ -75,6 +87,10 @@ module.exports = async function handler(req,res) {
         delete state.telegramPending; await saveState(state);
         const sent=await sendTelegram("알겠어요. 기존 일정을 유지할게요.","editor");
         return sent.ok?send(res,200,{ok:true,cancelled:true,messageId:sent.messageId}):send(res,502,{code:sent.code});
+      }
+      if(/(일정|스케줄|마감)/.test(text)&&/(보여|알려|확인|어때)/.test(text)){
+        const sent=await sendTelegram(scheduleText(state),"editor");
+        return sent.ok?send(res,200,{ok:true,schedule:true,messageId:sent.messageId}):send(res,502,{code:sent.code});
       }
     }
     const prompt=role==="fan"

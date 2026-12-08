@@ -9,9 +9,13 @@ const html = fs.readFileSync(htmlPath, "utf8");
 const required = [
   ["챕터·소제목 구조", "normalizeSection"],
   ["소제목별 일정", "scheduleCard"],
+  ["일정 지연 조정", "previewScheduleAdjust"],
   ["텔레그램 알림", "/api/telegram"],
+  ["편집자·팬 알림", "telegramFanMessage"],
   ["출판 제작", "exportBookForPrint"],
   ["EPUB 내보내기", "exportBookAsEpub"],
+  ["표지 제작", "cover-studio"],
+  ["Amazon 판형", "amazon"],
 ];
 const missing = required.filter(([, marker]) => !html.includes(marker));
 if (missing.length) {

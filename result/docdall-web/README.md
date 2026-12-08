@@ -25,6 +25,7 @@
 - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`: 기존 단일 봇 알림
 - `TELEGRAM_EDITOR_BOT_TOKEN`, `TELEGRAM_EDITOR_CHAT_ID`: 편집자 봇 알림
 - `TELEGRAM_FAN_BOT_TOKEN`, `TELEGRAM_FAN_CHAT_ID`: 팬 봇 응원 알림
+- `TELEGRAM_EDITOR_WEBHOOK_SECRET`, `TELEGRAM_FAN_WEBHOOK_SECRET`: 텔레그램 답장 수신 보호값
 - `DOCDALL_CRON_SECRET`: 예약 알림 호출 보호
 - `DOCDALL_SCHEDULE_SESSION_ID` 또는 `DOCDALL_SCHEDULE_BOOK_ID`: 예약 알림 대상
 - `OPENAI_API_KEY`: AI 표지 이미지 생성
@@ -40,6 +41,8 @@
 6. 모든 집필 단위를 완료 처리한 뒤 출판 제작 화면이 나타나는지 확인합니다.
 7. 일반 PDF, Amazon용 PDF, EPUB 선택과 내보내기를 확인합니다.
 8. 편집자·팬 텔레그램 테스트 알림과 예약 알림을 확인합니다.
+
+텔레그램 답장 기능은 편집자·팬 봇의 웹훅 주소를 각각 `/api/telegram-webhook?role=editor`, `/api/telegram-webhook?role=fan`으로 등록한 뒤 사용합니다. 답장은 현재 책 정보를 Claude에 전달해 역할에 맞게 답하고, 일정 변경은 아직 자동 적용하지 않습니다.
 
 코드 수정 후에는 이 폴더에서 `npm run check`를 실행하면 화면과 서버 파일의 기본 문법·필수 기능 표시를 한 번에 확인할 수 있습니다.
 

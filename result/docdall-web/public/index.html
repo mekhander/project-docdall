@@ -2367,7 +2367,7 @@ async function logPost(body){
 function track(type, data){ try{ logPost({kind:"event", bookId:S ? S.id : "", type, data:data || {}}); }catch(e){} }
 let snapTimer = null;
 function serverState(b){ // 원고는 ‘저장’을 누른 내용만 보낸다
-  return Object.assign({}, b, {drafts:(b.drafts || []).filter(d => d.savedAt).map(d => ({chapter:d.chapter, sectionId:d.sectionId || "", sectionTitle:d.sectionTitle || "", body:d.savedBody, savedAt:d.savedAt}))});
+  return Object.assign({}, b, {drafts:(b.drafts || []).filter(d => d.savedAt).map(d => ({chapter:d.chapter, sectionId:d.sectionId || "", sectionTitle:d.sectionTitle || "", body:d.savedBody, savedAt:d.savedAt, review:d.review ? {reader:d.review.reader || "", result:d.review.result || null} : null}))});
 }
 async function pushSnapshot(b){
   if(!consented()) return {ok:false, status:0};

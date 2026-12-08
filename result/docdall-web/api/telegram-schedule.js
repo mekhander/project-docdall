@@ -22,6 +22,18 @@ async function latestStates() {
   return { states: await r.json() };
 }
 function dateStr() { const d=new Date(); return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`; }
+function latestReview(state) {
+  const drafts=Array.isArray(state&&state.drafts)?state.drafts:[];
+  for(const draft of drafts.slice().sort((a,b)=>Number(b.savedAt||0)-Number(a.savedAt||0))) {
+    const result=draft.review&&draft.review.result;
+    if(!result) continue;
+    const criteria=Array.isArray(result.criteria)?result.criteria.find(x=>x&&x.comment):null;
+    const next=Array.isArray(result.next)?result.next.find(x=>x&&x.question):null;
+    const reader=result.reader&&result.reader.reaction;
+    return {feedback:criteria&&criteria.comment||"",question:next&&next.question||"",reader:reader||"",section:draft.sectionTitle||draft.chapter||""};
+  }
+  return null;
+}
 function messageFor(state) {
   let s=state||{};
   if(typeof s === "string") { try { s=JSON.parse(s); } catch(e) { s={}; } }
@@ -35,7 +47,9 @@ function messageFor(state) {
   const cur=dueToday[0]||upcoming[0]||pending[0]||units[0]; if(!cur)return null;
   const lines=["📚 Docdall 오늘의 집필 알림",`책: ${s.title||"내 책"}`,`오늘의 집필: ${cur.title}`];
   if(cur.ref.dueDate)lines.push(`마감: ${cur.ref.dueDate}${cur.ref.late?` · 늦음 +${cur.ref.delayDays||0}일`:cur.ref.dueDate===today?" · 오늘": ""}`);
-  lines.push(cur.ref.status==="done"?"이 부분을 완료했어요.":"오늘은 이 부분을 조금만 이어 써 보세요."); return lines.join("\n");
+  lines.push(cur.ref.status==="done"?"이 부분을 완료했어요.":"오늘은 이 부분을 조금만 이어 써 보세요.");
+  const review=latestReview(s); if(review&&review.feedback) lines.push("", "📝 편집자 피드백", review.feedback.slice(0,220)); if(review&&review.question) lines.push("다음 질문: "+review.question.slice(0,180));
+  return lines.join("\n");
 }
 function fanMessageFor(state) {
   let s=state||{};
@@ -44,7 +58,8 @@ function fanMessageFor(state) {
   const title=s.title||"내 책";
   const name=p&&p.name||"독자";
   const wants=p&&p.wants||"다음 이야기가 궁금해요.";
-  return ["💬 Docdall 독자 응원","책: " + title,name + "님이 기다리고 있어요.",wants].join("\n");
+  const review=latestReview(s);
+  return ["💬 Docdall 독자 응원","책: " + title,name + "님이 기다리고 있어요.",review&&review.reader?review.reader.slice(0,260):wants].join("\n");
 }
 module.exports = async function handler(req,res){
   if(req.method!=="GET")return send(res,405,{code:"method_not_allowed"});
